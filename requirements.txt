@@ -1,0 +1,14 @@
+fastapi
+pydantic-settings
+python-multipart
+psycopg[binary]
+pgvector
+numpy
+sentence-transformers
+pypdf
+anthropic
+openai
+fpdf2  # only used by tests, to create sample PDFs
+uvicorn[standard]
+pytest
+httpx

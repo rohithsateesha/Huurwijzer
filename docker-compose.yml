@@ -1,0 +1,18 @@
+# Runs Postgres (with the pgvector extension already installed) in a container.
+# Start it with:  docker compose up -d
+# Stop it with:   docker compose down        (your data is kept in the volume)
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: huurwijzer-postgres
+    environment:
+      POSTGRES_USER: huurwijzer
+      POSTGRES_PASSWORD: huurwijzer
+      POSTGRES_DB: huurwijzer
+    ports:
+      - "5432:5432"   # your laptop's port 5432 -> the container's port 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # keeps data when the container is removed
+
+volumes:
+  postgres_data:
